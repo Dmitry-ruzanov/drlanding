@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дмитрий Рузанов — Лендинг под ключ за 7 дней</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6ec; --ink:#26301f; --muted:#6b7260;
+  --cream:#f3ecd9; --cream-soft:#e9e0c8;
+  --green:#2e5c40; --green-deep:#16301f; --green-dark:#1d3d2b;
+  --brass:#c9a35c; --brass-bright:#e7c886;
+  --wood:#5b3a22; --wood-dark:#3f2515;
+  --card:#fffdf6; --line:#e4dcc6;
+  --shadow:0 6px 18px rgba(38,48,31,.10);
+}
+[data-theme="dark"]{
+  --bg:#101812; --ink:#e9e2cf; --muted:#a3a894;
+  --card:#1a241b; --line:#2c3a2c;
+  --shadow:0 6px 18px rgba(0,0,0,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box;transition:background-color .8s ease,color .8s ease,border-color .8s ease}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
+section{scroll-margin-top:76px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:10px}
+[data-theme="dark"] .eyebrow{color:var(--brass)}
+
+/* ===== ШАПКА ===== */
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#14291d,#1b3827);border-bottom:2px solid var(--brass);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.brand{color:var(--cream);font-weight:700;text-decoration:none;font-size:17px}
+.brand .dr{color:var(--brass)}
+.nav{margin-left:auto;display:flex;gap:16px}
+.nav a{color:var(--cream);text-decoration:none;font-size:14px;opacity:.85}
+.nav a:hover{color:var(--brass-bright)}
+.theme-btn{background:transparent;border:1.5px solid var(--brass);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:15px;line-height:1}
+.btn-brass{display:inline-block;background:linear-gradient(180deg,var(--brass-bright),var(--brass));color:#2b1c0e;font-weight:700;text-decoration:none;padding:9px 18px;border-radius:8px;border:1px solid #a8843f;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.btn-brass:hover{filter:brightness(1.07)}
+@media(max-width:720px){.nav{display:none}}
+
+/* ===== HERO — ВХОД В ПАБ ===== */
+.hero{position:relative;color:var(--cream);padding:88px 0 0;overflow:hidden;
+ background:
+  radial-gradient(ellipse 60% 45% at 50% 6%, rgba(255,205,120,.18), transparent 65%),
+  repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 2px, transparent 2px 90px),
+  linear-gradient(180deg,#142a1e 0%,#1e4030 55%,#173323 100%);}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 115%, rgba(0,0,0,.45), transparent 60%)}
+.hero .wrap{position:relative;z-index:2;text-align:center;padding-bottom:0}
+/* лампа-свечение */
+.lamp-glow{position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:640px;height:420px;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,208,120,.28),rgba(255,190,100,.08) 45%,transparent 70%);
+ animation:breathe 7s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{0%,100%{opacity:.75}50%{opacity:1}}
+/* качающаяся вывеска */
+.sign{margin:0 auto 26px;width:220px;transform-origin:50% -34px;animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.7deg)}50%{transform:rotate(1.7deg)}}
+.chains{display:flex;justify-content:space-between;width:64%;margin:0 auto;height:32px}
+.chain{width:2px;background:linear-gradient(#e7c886,#8a6a34)}
+.board{background:linear-gradient(180deg,var(--wood),var(--wood-dark));border:2px solid var(--brass);border-radius:12px;padding:14px 18px 12px;box-shadow:0 10px 24px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.06)}
+.plaque{display:inline-block;border:2px solid var(--brass-bright);border-radius:50%;padding:14px 34px;line-height:1.15;
+ color:var(--brass-bright);font-family:'Playfair Display',serif;font-size:20px;font-weight:700;letter-spacing:.06em;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.plaque small{display:block;font-family:Georgia,serif;font-size:11px;font-weight:400;letter-spacing:.28em;color:var(--cream);opacity:.8;margin-top:4px}
+.hero .lead{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,236,217,.75)}
+.hero h1{font-size:clamp(34px,5.4vw,56px);line-height:1.12;margin:14px auto 16px;max-width:800px;
+ color:#f7f0dd;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero h1 .gold{color:var(--brass-bright)}
+.hero .sub{max-width:620px;margin:0 auto;color:rgba(243,236,217,.88);font-size:17px}
+.motto{font-family:'Caveat',cursive;font-size:26px;color:var(--brass-bright);margin:18px 0 26px;
+ text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.btn-wood{display:inline-block;border:2px solid var(--brass);color:var(--cream);text-decoration:none;padding:9px 20px;border-radius:8px;background:rgba(0,0,0,.18);font-weight:600}
+.btn-wood:hover{background:rgba(0,0,0,.32)}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding-bottom:34px}
+.chip{border:1.5px solid rgba(231,200,134,.75);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--cream);background:rgba(20,41,29,.55)}
+/* шахматный пол */
+.floor{height:52px;background:repeating-conic-gradient(#141414 0% 25%,#e9e2cf 0% 50%) 50%/52px 52px;position:relative;opacity:.9}
+.floor::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 40%)}
+
+/* ===== ОБЩИЕ СЕКЦИИ ===== */
+.sec{padding:64px 0}
+.sec h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
+.sec .intro{max-width:640px;color:var(--muted);margin-bottom:28px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14.5px}
+.quotes .card{font-style:italic;border-left:3px solid var(--green)}
+[data-theme="dark"] .quotes .card{border-left-color:var(--brass)}
+.ico{font-size:22px;margin-bottom:8px}
+.small-note{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
+
+/* ===== ПАБ-КОМНАТА: КЕЙС №0 ===== */
+.pubroom{background:
+  radial-gradient(ellipse 55% 40% at 50% 0%, rgba(255,205,120,.14), transparent 60%),
+  linear-gradient(180deg,#1b3a29,#152e1f);color:var(--cream);padding:64px 0;position:relative}
+.pubroom::before{content:"";position:absolute;inset:14px;border:2px solid rgba(201,163,92,.55);border-radius:14px;pointer-events:none}
+.pubroom .eyebrow{color:var(--brass-bright)}
+.pubroom h2{color:#f7f0dd}
+.pubroom p.lead{color:rgba(243,236,217,.85);max-width:640px;margin-bottom:26px}
+.chalk{background:linear-gradient(180deg,#243b2e,#1c2f24);border:10px solid var(--wood-dark);outline:2px solid rgba(201,163,92,.6);
+ border-radius:8px;padding:22px 24px;box-shadow:inset 0 0 40px rgba(0,0,0,.5), 0 10px 26px rgba(0,0,0,.4)}
+.chalk h3{font-family:'Caveat',cursive;font-size:30px;color:#f2e9cf;margin-bottom:8px;transform:rotate(-.6deg)}
+.chalk p{color:rgba(243,236,217,.85);font-size:15px}
+.chalk .chalk-gold{font-family:'Caveat',cursive;font-size:20px;color:var(--brass-bright);margin-top:12px}
+/* демо-рамы */
+.demo-tabs{display:flex;gap:10px;margin:26px 0 14px}
+.demo-tab{border:1.5px solid var(--brass);background:transparent;color:var(--cream);padding:7px 16px;border-radius:8px;cursor:pointer;font-family:Georgia,serif;font-size:14px}
+.demo-tab.active{background:var(--brass);color:#2b1c0e;font-weight:700}
+.demo-frame{border:10px solid var(--wood-dark);outline:2px solid rgba(201,163,92,.5);border-radius:8px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.demo-pane{display:none;padding:26px;font-family:Georgia,serif}
+.demo-pane.show{display:block;animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.mini-before{background:#f5f1e6;color:#2b3327}
+.mini-before .m-h{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px}
+.mini-before .m-btn{display:inline-block;background:#2e5c40;color:#fff;padding:8px 16px;border-radius:6px;font-size:13px;margin:10px 8px 0 0;text-decoration:none}
+.mini-note{font-size:12.5px;color:#7a6f55;margin-top:14px;border-top:1px dashed #d8cfb6;padding-top:10px}
+.mini-after{background:linear-gradient(180deg,#14291d,#1d3d2b);color:#f3ecd9}
+.mini-after .m-h{font-family:'Playfair Display',serif;font-size:22px;color:#f7f0dd;margin-bottom:8px}
+.mini-after .m-motto{font-family:'Caveat',cursive;color:var(--brass-bright);font-size:20px;margin:6px 0 10px}
+.mini-after .m-btn{display:inline-block;background:linear-gradient(180deg,var(--brass-bright),var(--brass));color:#2b1c0e;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:700;margin:8px 8px 0 0;text-decoration:none}
+/* стойка */
+.bar{margin-top:30px;background:linear-gradient(180deg,#5b3a22,#3f2515);border:2px solid #8a6a34;border-radius:10px;padding:20px;
+ display:flex;gap:18px;align-items:center;flex-wrap:wrap;box-shadow:inset 0 2px 0 rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.4)}
+.bar .bartext{flex:1;min-width:220px;color:#f3ecd9}
+.bar .bartext b{color:var(--brass-bright)}
+.bar .btn-brass{animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(231,200,134,.5)}50%{box-shadow:0 0 0 9px rgba(231,200,134,0)}}
+/* столики */
+.tables{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap;justify-content:center}
+.table{width:86px;text-align:center}
+.tabletop{height:52px;border-radius:8px;background:linear-gradient(180deg,#6b4526,#4a2c18);border:2px solid #8a6a34;position:relative;box-shadow:0 6px 12px rgba(0,0,0,.35)}
+.tabletop::after{content:"";position:absolute;inset:6px;border-radius:5px;background:linear-gradient(180deg,#2e5c40,#22462f)}
+.candle{position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:8px;height:12px;background:#e8c87e;border-radius:2px 2px 3px 3px;box-shadow:0 0 12px 4px rgba(255,200,110,.55);animation:flicker 1.6s ease-in-out infinite}
+@keyframes flicker{0%,100%{opacity:.85;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.12)}}
+.table.busy .candle{display:none}
+.table.busy .tabletop::after{background:linear-gradient(180deg,#3a3f36,#2c3029)}
+.busy-tag{display:inline-block;margin-top:6px;font-size:10.5px;letter-spacing:.08em;border:1px solid var(--brass);color:var(--brass-bright);border-radius:4px;padding:1px 6px}
+.free-tag{display:inline-block;margin-top:6px;font-size:10.5px;color:rgba(243,236,217,.7)}
+.tables-cap{text-align:center;font-family:'Caveat',cursive;font-size:20px;color:var(--brass-bright);margin-top:12px}
+
+/* ===== ПРОЦЕСС ===== */
+.steps{counter-reset:st}
+.step{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px dashed var(--line)}
+.step:last-child{border-bottom:none}
+.stepnum{font-family:'Playfair Display',serif;font-size:26px;color:var(--brass);min-width:44px}
+.step h3{font-size:17px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:14.5px}
+
+/* ===== ПЕРВЫЕ 5 ===== */
+.offer{background:linear-gradient(135deg,#1d3d2b,#16301f);color:var(--cream);border-radius:14px;padding:30px;box-shadow:var(--shadow)}
+.offer h2{color:#f7f0dd}
+.offer p{color:rgba(243,236,217,.88)}
+.counter-line{font-size:20px;margin:18px 0 6px}
+.counter-line b{font-family:'Playfair Display',serif;font-size:30px;color:var(--brass-bright)}
+.counter-line .pop{display:inline-block;animation:rise .7s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1}}
+.offer .btn-brass{margin-top:8px}
+
+/* ===== ТАРИФЫ ===== */
+.tcard{position:relative;display:flex;flex-direction:column}
+.tcard .price{font-family:'Playfair Display',serif;font-size:26px;margin:6px 0 10px}
+.tcard ul{list-style:none;margin:0 0 14px}
+.tcard li{padding:5px 0 5px 22px;position:relative;color:var(--muted);font-size:14.5px}
+.tcard li::before{content:"—";position:absolute;left:0;color:var(--brass)}
+.tcard .btn-wood2{margin-top:auto;text-align:center;border:1.5px solid var(--green);color:var(--green);border-radius:8px;padding:9px 14px;text-decoration:none;font-weight:600}
+[data-theme="dark"] .tcard .btn-wood2{border-color:var(--brass);color:var(--brass-bright)}
+.tcard.featured{border:2px solid var(--brass)}
+.badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--brass);color:#2b1c0e;font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px;white-space:nowrap}
+.tariff-note{font-size:13.5px;color:var(--muted);background:var(--cream-soft);border-radius:10px;padding:12px 16px;margin-bottom:24px}
+[data-theme="dark"] .tariff-note{background:#1a241b}
+
+/* ===== FAQ ===== */
+details{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px;background:var(--card)}
+summary{cursor:pointer;font-weight:700;font-family:Georgia,serif}
+details p{margin-top:10px;color:var(--muted);font-size:14.5px}
+
+/* ===== ФОРМА ===== */
+.formsec{padding:64px 0}
+.formbox{max-width:560px;margin:0 auto}
+.field{margin-bottom:14px}
+.field input,.field select{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:Georgia,serif;font-size:15px}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brass)}
+.consent{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;margin-bottom:16px}
+.consent input{margin-top:4px}
+.btn-submit{width:100%;padding:13px;border:none;border-radius:9px;background:linear-gradient(180deg,var(--brass-bright),var(--brass));color:#2b1c0e;font-weight:700;font-size:16px;cursor:pointer;font-family:Georgia,serif;animation:pulse 3.2s ease-in-out infinite}
+.form-final{display:none;text-align:center;padding:30px 10px}
+.form-final .bell{font-size:44px;display:inline-block;animation:ring 1.2s ease}
+@keyframes ring{0%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
+.form-final h3{font-size:24px;margin:12px 0 8px}
+.form-final p{color:var(--muted)}
+.tg-alt{margin-top:20px;font-size:14.5px;text-align:center;color:var(--muted)}
+.tg-alt a{color:var(--green);font-weight:700}
+[data-theme="dark"] .tg-alt a{color:var(--brass-bright)}
+
+/* ===== ФУТЕР ===== */
+footer{background:linear-gradient(180deg,#142a1e,#0f2016);color:var(--cream);padding:40px 0;text-align:center}
+footer .fmotto{font-family:'Caveat',cursive;font-size:24px;color:var(--brass-bright);margin-bottom:6px}
+footer .fsub{font-size:13.5px;color:rgba(243,236,217,.75)}
+footer .fcontacts{margin-top:12px;font-size:14px;color:rgba(243,236,217,.85)}
+footer a{color:var(--brass-bright);text-decoration:none}
+
+/* ===== ТОСТ ===== */
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:#1d3d2b;color:#f3ecd9;border:1.5px solid var(--brass);padding:12px 22px;border-radius:10px;font-size:14.5px;opacity:0;transition:all .5s ease;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:640px){
+ .hero{padding-top:64px}
+ .sign{width:180px}
+ .plaque{font-size:16px;padding:11px 26px}
+ .tables{gap:10px}
+ .table{width:70px}
+}
+</style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<div class="topbar"><div class="wrap">
+  <a class="brand" href="#"><span class="dr">ДР.</span> Дмитрий Рузанов</a>
+  <nav class="nav">
+    <a href="#how">Как я работаю</a><a href="#steps">Этапы</a><a href="#tariffs">Тарифы</a><a href="#faq">Вопросы</a>
+  </nav>
+  <button class="theme-btn" id="themeBtn" title="Сменить тему">🌙</button>
+  <a class="btn-brass" href="#form">Оставить заявку</a>
+</div></div>
+
+<!-- HERO: ВХОД В ПАБ -->
+<section class="hero">
+  <div class="lamp-glow"></div>
+  <div class="wrap">
+    <div class="sign" aria-hidden="true">
+      <div class="chains"><div class="chain"></div><div class="chain"></div></div>
+      <div class="board"><div class="plaque">ДР.<small>EST. 2026</small></div></div>
+    </div>
+    <p class="lead">Работаю удалённо по всей России · нахожусь в Самаре</p>
+    <h1>Пока вы отдыхаете,<br>ваш сайт <span class="gold">работает за вас</span></h1>
+    <p class="sub">Лендинг под ключ за 7 дней. Пять вопросов в понедельник — дальше тишина: структура, дизайн, публикация, Метрика. Цена и срок фиксированы.</p>
+    <div class="motto">— заходите, тут всё просто, как в хорошем баре —</div>
+    <div class="hero-btns">
+      <a class="btn-brass" href="#form">Оставить заявку</a>
+      <a class="btn-wood" href="#tariffs">Смотреть тарифы</a>
+    </div>
+    <div class="chips">
+      <span class="chip">первую консультацию провожу бесплатно</span>
+      <span class="chip">отвечаю в течение рабочего дня</span>
+      <span class="chip">рутину выполняют AI-агенты</span>
+    </div>
+  </div>
+  <div class="floor"></div>
+</section>
+
+<!-- БОЛИ -->
+<section class="sec" id="pains"><div class="wrap">
+  <p class="eyebrow">Боли</p>
+  <h2>Знакомые ситуации?</h2>
+  <p class="intro">Каждый пункт ниже — из реальных разговоров, а не из маркетингового учебника. Если узнали себя хотя бы в одном — вы по адресу.</p>
+  <div class="grid g3 quotes">
+    <div class="card">«Сайт стоит как крыло от самолёта, а делается месяцами»</div>
+    <div class="card">«Непонятно, за что плачу: дизайн есть, а заявок нет»</div>
+    <div class="card">«Исполнитель берёт предоплату — и исчезает»</div>
+    <div class="card">«Сайт сделали лет пять назад, и с тех пор никто его не открывал»</div>
+    <div class="card">«Те, кто разбирается в AI, просят как космонавтов»</div>
+  </div>
+</div></section>
+
+<!-- ПРИНЦИПЫ -->
+<section class="sec" id="how" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow">Принципы</p>
+  <h2>Как я это исправляю</h2>
+  <p class="intro">Шесть принципов, на которых держится каждый проект.</p>
+  <div class="grid g3">
+    <div class="card"><div class="ico">🎯</div><h3>Фиксированная цена и срок</h3><p>Вы называете цифру до старта. Семь дней — семь дней.</p><p class="small-note">Никаких «проект затянулся» и доплат за каждый чих</p></div>
+    <div class="card"><div class="ico">🗺️</div><h3>Понятные этапы</h3><p>Прототип → дизайн → правки → публикация. На каждом шаге видно, за что платите.</p><p class="small-note">Вы контролируете результат, а не ждёте сюрприза</p></div>
+    <div class="card"><div class="ico">🔁</div><h3>Правки до результата</h3><p>Три круга правок включены в любой тариф.</p><p class="small-note">Страница сдаётся, когда она работает</p></div>
+    <div class="card"><div class="ico">🧲</div><h3>Страница про заявки</h3><p>Каждый блок ведёт к одной цели — оставить заявку. Красота служит ей.</p><p class="small-note">Дизайн работает на конверсию</p></div>
+    <div class="card"><div class="ico">🛟</div><h3>Поддержка после сдачи</h3><p>Месяц мелких правок после оплаты — бесплатно.</p><p class="small-note">Вы не остаётесь один на один с сайтом</p></div>
+    <div class="card"><div class="ico">🤝</div><h3>Честность с первого экрана</h3><p>Никаких выдуманных цифр и отзывов: то, что написано, — то и есть.</p><p class="small-note">Доверие вместо громких обещаний</p></div>
+  </div>
+</div></section>
+
+<!-- УСЛУГИ -->
+<section class="sec" id="services" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow">Услуги</p>
+  <h2>Что ещё делаю</h2>
+  <p class="intro">Кроме лендингов — небольшая автоматизация под ваши задачи.</p>
+  <div class="grid g2">
+    <div class="card"><div class="ico">🖥️</div><h3>Лендинги</h3><p>Одностраничники под ключ: структура-воронка, дизайн, публикация, Метрика.</p><p class="small-note">Страница, которая собирает заявки</p></div>
+    <div class="card"><div class="ico">⚡</div><h3>Вайбкодинг</h3><p>Инструменты и скрипты под задачу: автоматизация рутины, обработка файлов, интеграции.</p><p class="small-note">Часы вашего времени обратно</p></div>
+    <div class="card"><div class="ico">🕸️</div><h3>Парсинг</h3><p>Сбор данных с сайтов в готовые таблицы: цены конкурентов, каталоги, объявления.</p><p class="small-note">Данные, с которыми можно работать сразу</p></div>
+    <div class="card"><div class="ico">📊</div><h3>Аналитика</h3><p>Настройка Яндекс.Метрики и отчётов: кто приходит, откуда, что делает.</p><p class="small-note">Решения на цифрах, а не на ощущениях</p></div>
+  </div>
+</div></section>
+
+<!-- ПАБ-КОМНАТА: ТЕХНОЛОГИЯ + КЕЙС №0 -->
+<section class="pubroom" id="tech"><div class="wrap">
+  <p class="eyebrow">Технология</p>
+  <h2>Рутину делают агенты — вам достаётся результат</h2>
+  <p class="lead">Часть работы на каждом проекте — структура текста, черновики, вёрстка типовых блоков, тестирование — выполняют настроенные мной AI-агенты. Я отвечаю за структуру, дизайн и контроль. За счёт этого страница собирается быстрее и стоит дешевле, чем у обычного фрилансера, — без потери качества.</p>
+
+  <div class="chalk">
+    <h3>Сегодня в меню — эта страница</h3>
+    <p>Эта страница — образец. Она собрана на той же технологии, которую я предлагаю вам. Вы смотрите на пример прямо сейчас.</p>
+    <p class="chalk-gold">Пока вы читаете эту страницу, она уже делает мою работу — доносит концепцию и ведёт вас к кнопке заявки.</p>
+  </div>
+
+  <div class="demo-tabs">
+    <button class="demo-tab active" data-pane="before" onclick="showPane('before','demo_before')">Как было</button>
+    <button class="demo-tab" data-pane="after" onclick="showPane('after','demo_after')">Как стало</button>
+  </div>
+  <div class="demo-frame">
+    <div class="demo-pane mini-before show" id="pane-before">
+      <div class="m-h">Дмитрий Рузанов — создание сайтов</div>
+      <p style="font-size:14px;color:#4c554a">Добро пожаловать на мой сайт. Здесь вы найдёте информацию о моих услугах.</p>
+      <a class="m-btn" href="#form">Написать нам</a>
+      <div class="m-h" style="margin-top:20px;font-size:17px">Лендинг под ключ — за 7 дней</div>
+      <p style="font-size:13.5px;color:#4c554a">Пока вы отдыхаете, ваш сайт работает за вас.</p>
+      <a class="m-btn" href="#form">Оставить заявку</a>
+      <div class="mini-note">Заявки уходят только на почту · аналитика не подключена · уведомлений нет</div>
+    </div>
+    <div class="demo-pane mini-after" id="pane-after">
+      <div class="m-h">Лендинг под ключ — за 7 дней</div>
+      <div class="m-motto">Пока вы отдыхаете, ваш сайт работает за вас.</div>
+      <a class="m-btn" href="#form">Оставить заявку</a>
+      <p style="font-size:13.5px;color:rgba(243,236,217,.8);margin-top:12px">Заявка приходит в Telegram · Метрика с целью на кнопку · уведомления мгновенно</p>
+    </div>
+  </div>
+  <p style="font-size:13.5px;color:rgba(243,236,217,.75);margin-top:14px;text-align:center">Это не макет-пугало, а реальная эволюция этой самой страницы. Разница не в красоте, а в том, работает ли страница на заявку.</p>
+
+  <div class="bar">
+    <div class="bartext"><b>За стойкой — Дмитрий.</b> Отвечу в течение рабочего дня, разберём вашу задачу без обязательств.</div>
+    <a class="btn-brass" href="#form">Занять место</a>
+  </div>
+
+  <div class="tables" id="tables"></div>
+  <div class="tables-cap" id="tablesCap">свободно мест: 5 из 5</div>
+</div></section>
+
+<!-- ПРОЦЕСС -->
+<section class="sec" id="steps"><div class="wrap">
+  <p class="eyebrow">Процесс</p>
+  <h2>Как проходит работа</h2>
+  <p class="intro">Пять шагов от заявки до работающей страницы.</p>
+  <div class="steps">
+    <div class="step"><div class="stepnum">01</div><div><h3>Заявка и бриф</h3><p>Вы оставляете заявку, я задаю пять вопросов о задаче — этого хватает.</p></div></div>
+    <div class="step"><div class="stepnum">02</div><div><h3>Прототип</h3><p>Показываю структуру страницы: блоки, порядок, тексты. Согласуем до дизайна.</p></div></div>
+    <div class="step"><div class="stepnum">03</div><div><h3>Дизайн и вёрстка</h3><p>Собираю страницу кодом — без конструкторов, быстрее и без их ежемесячных платежей.</p></div></div>
+    <div class="step"><div class="stepnum">04</div><div><h3>Правки</h3><p>Три круга правок включены. Смотрите, комментируете, я правлю.</p></div></div>
+    <div class="step"><div class="stepnum">05</div><div><h3>Публикация</h3><p>Запускаю страницу и подключаю Яндекс.Метрику с целью на кнопку — в любом тарифе.</p></div></div>
+  </div>
+</div></section>
+
+<!-- ПЕРВЫЕ 5 -->
+<section class="sec" id="offer" style="padding-top:0"><div class="wrap">
+  <div class="offer">
+    <p class="eyebrow" style="color:var(--brass-bright)">Стартовый лимит</p>
+    <h2>Первым 5 клиентам — особые условия</h2>
+    <p>Первым пяти клиентам делаю проект со скидкой (например, тариф «Старт» — за 15 000 вместо 20 000). Взамен прошу о двух вещах: развёрнутый отзыв и разрешение показать проект в портфолио. Вы получаете ту же работу дешевле, я — честные отзывы и примеры.</p>
+    <p class="counter-line">Свободно мест: <b id="counter">5</b> из 5</p>
+    <a class="btn-brass" href="#form">Занять место</a>
+  </div>
+</div></section>
+
+<!-- ТАРИФЫ -->
+<section class="sec" id="tariffs" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow">Тарифы</p>
+  <h2>Выберите свой объём</h2>
+  <p class="tariff-note">💡 Внутри тарифа цена после брифа закрепляется одним числом — до старта работ. «От» означает лишь минимальную границу тарифа.</p>
+  <div class="grid g3">
+    <div class="card tcard">
+      <h3>Старт</h3><div class="price">от 20 000 ₽</div>
+      <ul><li>Одностраничник по структуре-воронке</li><li>Шаблонный дизайн, ваши тексты</li><li>Быстрые правки</li><li>Подключение Яндекс.Метрики</li></ul>
+      <p class="small-note" style="margin:0 0 14px">Выбирайте, если задача типовая и материалы уже есть.</p>
+      <a class="btn-wood2" href="#form">Выбрать тариф</a>
+    </div>
+    <div class="card tcard featured">
+      <div class="badge">Чаще всего берут</div>
+      <h3>Стандарт</h3><div class="price">от 35 000 ₽</div>
+      <ul><li>Дизайн под ваш стиль: цвета и оформление бренда</li><li>Полная структура, помощь с текстами</li><li>Три круга правок</li><li>Подключение Яндекс.Метрики</li></ul>
+      <p class="small-note" style="margin:0 0 14px">Выбирайте, если страница должна выделяться.</p>
+      <a class="btn-wood2" href="#form">Выбрать тариф</a>
+    </div>
+    <div class="card tcard">
+      <h3>Максимум</h3><div class="price">от 50 000 ₽</div>
+      <ul><li>Всё из «Стандарта»</li><li>Проработка текстов под воронку</li><li>Настройка форм и уведомлений</li><li>Интеграции (Telegram, таблицы)</li><li>Расширенная аналитика</li></ul>
+      <p class="small-note" style="margin:0 0 14px">Выбирайте, если страница — рабочий инструмент, а не буклет.</p>
+      <a class="btn-wood2" href="#form">Выбрать тариф</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow">FAQ</p>
+  <h2>Частые вопросы</h2>
+  <details open><summary>Сколько занимает работа?</summary><p>Семь дней с момента согласования прототипа: день на прототип, два-три на дизайн и вёрстку, остальное — правки и публикация.</p></details>
+  <details><summary>Что нужно от меня?</summary><p>Ответы на пять вопросов брифа, ваши материалы (фото, контакты, цены) и около часа времени на согласование прототипа.</p></details>
+  <details><summary>А если не понравится дизайн?</summary><p>Дизайн начинается только после согласования прототипа — вы видите структуру заранее. Плюс три круга правок включены.</p></details>
+  <details><summary>Можно ли потом редактировать самому?</summary><p>Да. Страница собрана кодом, без конструкторов: я передаю файлы и короткую инструкцию — и никакой абонентской платы конструктору.</p></details>
+  <details><summary>Как происходит оплата?</summary><p>Я самозанятый — вы получаете чек. Схема: половина до старта, половина после сдачи.</p></details>
+  <details><summary>Почему дешевле студий?</summary><p>Рутину на проекте выполняют AI-агенты, а вёрстка собирается кодом, без конструкторов и их лицензий. Экономия на этапе сборки достаётся вам.</p></details>
+</div></section>
+
+<!-- ФОРМА -->
+<section class="formsec" id="form"><div class="wrap">
+  <p class="eyebrow">Заявка</p>
+  <h2>Обсудим проект?</h2>
+  <p class="intro">Оставьте заявку — пришлю бесплатный разбор вашей задачи: что стоит на странице, какая структура подойдёт и сколько это будет стоить.</p>
+  <div class="formbox">
+    <form id="leadForm" onsubmit="return submitLead(event)">
+      <div class="field"><input type="text" name="name" placeholder="Ваше имя" required></div>
+      <div class="field"><input type="text" name="contact" placeholder="Телефон или e-mail" required></div>
+      <div class="field"><select name="task">
+        <option>Нужен лендинг под ключ</option>
+        <option>Инструмент или автоматизация (вайбкодинг)</option>
+        <option>Парсинг данных</option>
+        <option>Настройка аналитики</option>
+        <option>Другое — расскажу в сообщении</option>
+      </select></div>
+      <div class="field"><textarea name="about" rows="3" placeholder="Пара слов о задаче (необязательно)" style="width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:Georgia,serif;font-size:15px"></textarea></div>
+      <label class="consent"><input type="checkbox" required><span>Согласен на обработку персональных данных — только для связи по этой заявке. <a href="#policy" style="color:var(--green)">Политика</a></span></label>
+      <button class="btn-submit" type="submit">Отправить заявку</button>
+    </form>
+    <div class="form-final" id="formFinal">
+      <span class="bell">🔔</span>
+      <h3>Всё, заявка у меня. Отдыхайте — дальше я.</h3>
+      <p>Отвечу в течение рабочего дня. Пока вы отдыхаете, ваш сайт уже работает.</p>
+    </div>
+    <p class="tg-alt">Не любите формы? Напишите сразу в Telegram: <a href="https://t.me/dmitriyruzanov" target="_blank">@dmitriyruzanov</a></p>
+  </div>
+</div></section>
+
+<!-- ПОЛИТИКА -->
+<section class="sec" id="policy" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow">Политика</p>
+  <h2>Обработка персональных данных</h2>
+  <p class="intro">Отправляя заявку на этой странице, вы соглашаетесь на обработку указанных данных (имя, контакт, описание задачи) их автором — Дмитрием Рузановым — исключительно для связи по вашей заявке и подготовки ответа.</p>
+  <div class="card"><h3>Что с данными происходит</h3><p>Данные не передаются третьим лицам, не используются для рассылок и хранятся только в переписке по вашему обращению. По вашему запросу вся информация удаляется.</p></div>
+  <div class="card" style="margin-top:12px"><h3>Как отказаться</h3><p>Напишите на ruzanovd434@gmail.com или в Telegram @dmitriyruzanov — удалю ваши данные по первому требованию.</p></div>
+</div></section>
+
+<!-- ФУТЕР -->
+<footer>
+  <div class="wrap">
+    <div class="fmotto">Пока вы отдыхаете — сайт работает</div>
+    <div class="fsub">Дмитрий Рузанов · Лендинги, автоматизация, аналитика</div>
+    <div class="fcontacts">Telegram: @dmitriyruzanov · +7 927 201 01 01 · ruzanovd434@gmail.com · © 2026</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== НАСТРОЙКИ (вписать руками) ===== */
+const TG_TOKEN = "";      // токен бота Telegram
+const TG_CHAT  = "";      // ваш chat_id
+const YM_ID    = null;    // номер счётчика Яндекс.Метрики
+const SPOTS_LEFT = 5;     // сколько мест осталось
+const SPOTS_TOTAL = 5;
+
+/* ===== Метрика ===== */
+function ymGoal(name){ try{ if(YM_ID && window.ym) ym(YM_ID,'reachGoal',name); }catch(e){} }
+
+/* ===== Тема ===== */
+const themeBtn=document.getElementById('themeBtn'), toast=document.getElementById('toast');
+let toastT;
+function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>toast.classList.remove('show'),3600); }
+themeBtn.addEventListener('click',()=>{
+  const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme', dark?'light':'dark');
+  themeBtn.textContent = dark?'🌙':'☀️';
+  if(!dark){ showToast('Ночь — время отдыха. Страница продолжает работать 🙂'); ymGoal('theme_night'); }
+});
+
+/* ===== Демо-вкладки ===== */
+function showPane(name,goal){
+  document.querySelectorAll('.demo-pane').forEach(p=>p.classList.remove('show'));
+  document.getElementById('pane-'+name).classList.add('show');
+  document.querySelectorAll('.demo-tab').forEach(t=>t.classList.toggle('active',t.dataset.pane===name));
+  ymGoal(goal);
+}
+
+/* ===== Столики и счётчик ===== */
+function renderSpots(){
+  const box=document.getElementById('tables'); box.innerHTML='';
+  for(let i=1;i<=SPOTS_TOTAL;i++){
+    const busy = i<=SPOTS_TOTAL-SPOTS_LEFT;
+    const d=document.createElement('div');
+    d.className='table'+(busy?' busy':'');
+    d.innerHTML='<div class="tabletop">'+(busy?'':'<div class="candle"></div>')+'</div><span class="'+(busy?'busy-tag':'free-tag')+'">'+(busy?'Занято':'Свободно')+'</span>';
+    box.appendChild(d);
+  }
+  const c=document.getElementById('counter');
+  c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+  c.textContent=SPOTS_LEFT;
+  document.getElementById('tablesCap').textContent='свободно мест: '+SPOTS_LEFT+' из '+SPOTS_TOTAL;
+}
+renderSpots();
+
+/* ===== Заявка ===== */
+function submitLead(e){
+  e.preventDefault();
+  const f=e.target, d=new FormData(f);
+  const text='Заявка с сайта\nИмя: '+d.get('name')+'\nКонтакт: '+d.get('contact')+'\nЗадача: '+d.get('task')+'\n'+(d.get('about')?'О задаче: '+d.get('about'):'');
+  try{
+    if(TG_TOKEN && TG_CHAT){
+      fetch('https://api.telegram.org/bot'+TG_TOKEN+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:TG_CHAT,text:text})});
+    }
+  }catch(err){}
+  f.style.display='none';
+  document.getElementById('formFinal').style.display='block';
+  ymGoal('lead_submit');
+  /* почтовая резервка */
+  const mail='mailto:ruzanovd434@gmail.com?subject='+encodeURIComponent('Заявка с сайта — '+d.get('task'))+'&body='+encodeURIComponent(text);
+  window.setTimeout(function(){ window.location.href=mail; },1200);
+  return false;
+}
+</script>
+</body>
+</html>

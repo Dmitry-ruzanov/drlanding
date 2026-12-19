@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дмитрий Рузанов — Лендинг под ключ за 7 дней</title>
+<!-- Яндекс.Метрика: впишите свой номер счётчика вместо 00000000 -->
+<script>
+  var YM_ID = "00000000"; // TODO: номер счётчика Метрики
+  if (YM_ID !== "00000000") {
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+    ym(YM_ID, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+  }
+</script>
+<style>
+  :root{
+    --bg:#f7f6f2; --card:#ffffff; --text:#1c1c1c; --muted:#6b6b6b;
+    --accent:#1f7a4d; --accent-soft:#e6f2ec; --border:#e4e2da; --danger:#c0392b;
+  }
+  body.dark{
+    --bg:#14171a; --card:#1d2126; --text:#eaeaea; --muted:#9aa0a6;
+    --accent:#4cd08d; --accent-soft:#1e2b25; --border:#2c3138;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:Georgia,'Times New Roman',serif; background:var(--bg); color:var(--text); line-height:1.6; transition:background .3s,color .3s;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px;}
+  header{position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--border); z-index:10;}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0;}
+  .logo{font-weight:bold; font-size:18px;}
+  .logo span{color:var(--accent);}
+  nav a{margin:0 12px; color:var(--text); text-decoration:none; font-size:15px;}
+  nav a:hover{color:var(--accent);}
+  .btn{display:inline-block; padding:12px 26px; border-radius:30px; background:var(--accent); color:#fff; text-decoration:none; font-weight:bold; border:none; cursor:pointer; font-size:16px; font-family:inherit;}
+  .btn:hover{opacity:.9;}
+  .btn.ghost{background:transparent; color:var(--accent); border:1px solid var(--accent);}
+  .chip{display:inline-block; font-size:13px; padding:6px 14px; border:1px solid var(--border); border-radius:20px; color:var(--muted); margin:4px 6px 0 0;}
+  section{padding:70px 0;}
+  .kicker{font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:10px;}
+  h1{font-size:clamp(30px,5vw,48px); line-height:1.15; margin-bottom:18px;}
+  h2{font-size:clamp(26px,4vw,36px); margin-bottom:16px;}
+  .sub{font-size:18px; color:var(--muted); max-width:640px;}
+  .slogan{font-size:20px; font-weight:bold; color:var(--accent); margin:16px 0 24px; max-width:640px;}
+  .grid{display:grid; gap:20px;}
+  .grid3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:26px;}
+  .pain{font-style:italic; color:var(--muted); border-left:3px solid var(--accent); padding-left:14px;}
+  .emoji{font-size:28px; margin-bottom:10px;}
+  .badge{display:inline-block; background:var(--accent-soft); color:var(--accent); font-size:13px; padding:4px 12px; border-radius:20px; margin-bottom:10px;}
+  .demo{border:1px solid var(--border); border-radius:16px; overflow:hidden; margin-top:20px;}
+  .demo-tabs{display:flex; gap:8px; padding:12px; border-bottom:1px solid var(--border); background:var(--card);}
+  .demo-tabs button{flex:1; padding:10px; border:1px solid var(--border); border-radius:10px; background:transparent; color:var(--text); cursor:pointer; font-family:inherit; font-size:14px;}
+  .demo-tabs button.active{background:var(--accent); color:#fff; border-color:var(--accent);}
+  .demo-pane{display:none; padding:30px 24px; text-align:center;}
+  .demo-pane.active{display:block;}
+  .demo-bad{background:#d8d8d4; color:#4a4a46; font-family:'Times New Roman',serif;}
+  .demo-bad h4{font-size:20px; color:#5a5a55; margin-bottom:8px;}
+  .demo-bad p{font-size:14px; margin-bottom:16px;}
+  .demo-bad .fake-btn{display:inline-block; background:#b3b3ae; color:#666; padding:8px 20px; border-radius:4px; font-size:13px; cursor:not-allowed;}
+  .demo-good h4{font-size:24px; margin-bottom:8px;}
+  .demo-good p{color:var(--muted); margin-bottom:16px; font-size:15px;}
+  .demo-good .mini-btn{display:inline-block; background:var(--accent); color:#fff; padding:10px 24px; border-radius:24px; font-size:14px;}
+  .demo-note{font-size:13px; color:var(--muted); text-align:center; padding:10px; border-top:1px solid var(--border);}
+  .spots{font-size:18px; font-weight:bold; color:var(--accent); margin:14px 0;}
+  .price{font-size:30px; font-weight:bold; margin:10px 0;}
+  .tariff ul{list-style:none; margin:14px 0; padding:0;}
+  .tariff li{padding:7px 0; border-bottom:1px dashed var(--border); font-size:15px;}
+  .tariff li::before{content:"— "; color:var(--accent);}
+  details{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 22px; margin-bottom:12px;}
+  summary{cursor:pointer; font-weight:bold;}
+  details p{margin-top:10px; color:var(--muted);}
+  input,select,textarea{width:100%; padding:13px 16px; border:1px solid var(--border); border-radius:10px; background:var(--bg); color:var(--text); font-family:inherit; font-size:15px; margin-bottom:14px;}
+  .ok{display:none; background:var(--accent-soft); color:var(--accent); padding:14px 18px; border-radius:10px; margin-top:14px;}
+  footer{border-top:1px solid var(--border); padding:40px 0 30px; color:var(--muted); font-size:14px;}
+  .mark{font-weight:bold; color:var(--text); margin-bottom:8px;}
+  #theme{background:none; border:1px solid var(--border); border-radius:50%; width:38px; height:38px; cursor:pointer; font-size:16px;}
+  .note{font-size:13px; color:var(--muted);}
+  @media(max-width:720px){ nav a{margin:0 6px; font-size:13px;} section{padding:50px 0;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">ДР<span>.</span> Дмитрий Рузанов</div>
+    <nav>
+      <a href="#how">Как я работаю</a><a href="#steps">Этапы</a><a href="#tariffs">Тарифы</a><a href="#faq">Вопросы</a>
+      <button id="theme" title="Переключить тему">🌙</button>
+    </nav>
+    <a class="btn" href="#lead">Оставить заявку</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="hero">
+  <p class="chip" style="margin-bottom:16px">Работаю удалённо по всей России · нахожусь в Самаре</p>
+  <h1>Лендинг под ключ — за 7 дней</h1>
+  <p class="sub">Одностраничный сайт для малого бизнеса и самозанятых: от структуры до публикации. Цена и срок фиксированы.</p>
+  <p class="slogan">Пока вы отдыхаете, ваш сайт работает за вас.</p>
+  <a class="btn" href="#lead">Оставить заявку</a>
+  <a class="btn ghost" href="#tariffs" style="margin-left:10px">Смотреть тарифы</a>
+  <div style="margin-top:22px">
+    <span class="chip">первую консультацию провожу бесплатно</span>
+    <span class="chip">отвечаю в течение рабочего дня</span>
+    <span class="chip">рутину в работе выполняют AI-агенты</span>
+  </div>
+</section>
+
+<section id="pains">
+  <p class="kicker">Боли</p>
+  <h2>Знакомые ситуации?</h2>
+  <p class="sub">Каждый пункт ниже — из реальных разговоров, а не из маркетингового учебника. Если узнали себя хотя бы в одном — вы по адресу. Устали от сайтов-строек, исчезающих исполнителей и вечеров, съеденных конструкторами, — дальше про то, как это лечится.</p>
+  <div class="grid grid3" style="margin-top:30px">
+    <div class="card"><p class="pain">«Сайт стоит как крыло от самолёта, а делается месяцами»</p></div>
+    <div class="card"><p class="pain">«Непонятно, за что плачу: дизайн есть, а заявок нет»</p></div>
+    <div class="card"><p class="pain">«Исполнитель берёт предоплату — и исчезает»</p></div>
+    <div class="card"><p class="pain">«Сайт сделали лет пять назад, и с тех пор никто его не открывал»</p></div>
+    <div class="card"><p class="pain">«Те, кто разбирается в AI, просят как космонавтов»</p></div>
+  </div>
+</section>
+
+<section id="principles">
+  <p class="kicker">Принципы</p>
+  <h2>Как я это исправляю</h2>
+  <p class="sub">Шесть принципов, на которых держится каждый проект.</p>
+  <div class="grid grid3" style="margin-top:30px">
+    <div class="card"><div class="emoji">🎯</div><h3>Фиксированная цена и срок</h3><p>Вы называете цифру до старта. Семь дней — семь дней. Никаких «проект затянулся» и доплат за каждый чих</p></div>
+    <div class="card"><div class="emoji">🗺️</div><h3>Понятные этапы</h3><p>Прототип → дизайн → правки → публикация. На каждом шаге вы видите, за что платите. Вы контролируете результат, а не ждёте сюрприза</p></div>
+    <div class="card"><div class="emoji">🔁</div><h3>Правки до результата</h3><p>Три круга правок включены в любой тариф. Страница сдаётся, когда она работает, а не «как получилось»</p></div>
+    <div class="card"><div class="emoji">🧲</div><h3>Страница про заявки</h3><p>Каждый блок ведёт посетителя к одной цели — оставить заявку. Красота служит ей, а не наоборот. Дизайн работает на конверсию</p></div>
+    <div class="card"><div class="emoji">🛟</div><h3>Поддержка после сдачи</h3><p>Страница не «сгорает» после оплаты: месяц мелких правок — бесплатно. Приходите снова — дальше я рядом</p></div>
+    <div class="card"><div class="emoji">🤝</div><h3>Честность с первого экрана</h3><p>Никаких выдуманных цифр и отзывов: то, что написано, — то и есть. Доверие вместо громких обещаний</p></div>
+  </div>
+</section>
+
+<section id="services">
+  <p class="kicker">Услуги</p>
+  <h2>Что ещё делаю</h2>
+  <p class="sub">Кроме лендингов — небольшая автоматизация под ваши задачи.</p>
+  <div class="grid grid3" style="margin-top:30px">
+    <div class="card"><div class="emoji">🖥️</div><h3>Лендинги</h3><p>Одностраничники под ключ: структура-воронка, дизайн, публикация, Метрика. Страница, которая собирает заявки</p></div>
+    <div class="card"><div class="emoji">⚡</div><h3>Вайбкодинг</h3><p>Небольшие инструменты и скрипты под вашу задачу: автоматизация рутины, обработка файлов, интеграции. Часы вашего времени обратно</p></div>
+    <div class="card"><div class="emoji">🕸️</div><h3>Парсинг</h3><p>Сбор данных с сайтов в готовые таблицы: цены конкурентов, каталоги, объявления. Данные, с которыми можно работать сразу</p></div>
+    <div class="card"><div class="emoji">📊</div><h3>Аналитика</h3><p>Настройка Яндекс.Метрики и отчётов: кто приходит, откуда, что делает. Решения на цифрах, а не на ощущениях</p></div>
+  </div>
+</section>
+
+<section id="tech">
+  <p class="kicker">Технология</p>
+  <h2>Рутину делают агенты — вам достаётся результат</h2>
+  <p class="sub">Часть работы на каждом проекте — структура текста, черновики, вёрстка типовых блоков, тестирование — выполняют настроенные мной AI-агенты. Я отвечаю за структуру, дизайн и контроль результата. За счёт этого страница собирается быстрее и стоит дешевле, чем у обычного фрилансера, — без потери качества.</p>
+
+  <h3 style="margin-top:34px">Кейс №0</h3>
+  <p class="sub">Эта страница — образец. Она собрана на той же технологии, которую я предлагаю вам.</p>
+  <p class="slogan" style="font-size:17px">Пока вы читаете эту страницу, она уже делает мою работу — доносит концепцию и ведёт вас к кнопке заявки. Тот же принцип достанется и вашей странице.</p>
+
+  <div class="demo">
+    <div class="demo-tabs">
+      <button id="tab-bad" onclick="showDemo('bad')">Как было</button>
+      <button id="tab-good" class="active" onclick="showDemo('good')">Как стало</button>
+    </div>
+    <div class="demo-pane demo-bad" id="pane-bad">
+      <h4>ООО «Стабильность-Плюс»</h4>
+      <p>Мы — динамично развивающаяся компания, предоставляющая широкий спектр услуг на рынке. Наш сайт находится в разработке.</p>
+      <span class="fake-btn">Написать нам</span>
+    </div>
+    <div class="demo-pane demo-good" id="pane-good">
+      <h4>Лендинг под ключ — за 7 дней</h4>
+      <p>Пока вы отдыхаете, ваш сайт работает за вас. Цена и срок фиксированы.</p>
+      <span class="mini-btn">Оставить заявку</span>
+    </div>
+    <div class="demo-note">Переключите вкладку — разница видна без слов. Примерно так же выглядит апгрейд любой страницы из «разработки» в инструмент заявок.</div>
+  </div>
+</section>
+
+<section id="steps">
+  <p class="kicker">Процесс</p>
+  <h2>Как проходит работа</h2>
+  <p class="sub">Пять шагов от заявки до работающей страницы.</p>
+  <div class="grid grid3" style="margin-top:30px">
+    <div class="card"><span class="badge">01</span><h3>Заявка и бриф</h3><p>Вы оставляете заявку, я задаю пять вопросов о задаче — этого хватает.</p></div>
+    <div class="card"><span class="badge">02</span><h3>Прототип</h3><p>Показываю структуру страницы: какие блоки, какой порядок, какие тексты. Согласуем до начала дизайна.</p></div>
+    <div class="card"><span class="badge">03</span><h3>Дизайн и вёрстка</h3><p>Собираю страницу кодом — без конструкторов, поэтому быстрее и без их ежемесячных платежей.</p></div>
+    <div class="card"><span class="badge">04</span><h3>Правки</h3><p>Три круга правок включены. Смотрите, комментируете, я правлю.</p></div>
+    <div class="card"><span class="badge">05</span><h3>Публикация</h3><p>Запускаю страницу и подключаю Яндекс.Метрику с целью на кнопку заявки — в любом тарифе.</p></div>
+  </div>
+</section>
+
+<section id="start">
+  <p class="kicker">Стартовый лимит</p>
+  <h2>Первым 5 клиентам — особые условия</h2>
+  <div class="card" style="margin-top:20px">
+    <p>Первым пяти клиентам делаю проект со скидкой (например, тариф «Старт» — за 15 000 вместо 20 000). Взамен прошу о двух вещах: развёрнутый отзыв о работе и разрешение показать проект в портфолио.</p>
+    <p>Вы получаете ту же работу дешевле. Я — честные отзывы и примеры работ. Места ограничены пятью — не маркетинговый приём, а реальный лимит старта.</p>
+    <p class="spots" id="spots"></p>
+    <a class="btn" href="#lead">Занять место</a>
+  </div>
+</section>
+
+<section id="tariffs">
+  <p class="kicker">Тарифы</p>
+  <h2>Выберите свой объём</h2>
+  <p class="sub">💡 Внутри тарифа цена после брифа закрепляется одним числом — до старта работ. «От» означает лишь минимальную границу тарифа.</p>
+  <div class="grid grid3" style="margin-top:30px">
+    <div class="card tariff"><h3>Старт</h3><div class="price">от 20 000 ₽</div>
+      <ul><li>Одностраничник по структуре-воронке</li><li>Шаблонный дизайн, ваши тексты</li><li>Быстрые правки</li><li>Подключение Яндекс.Метрики</li></ul>
+      <p class="note">Выбирайте, если задача типовая и материалы уже есть.</p>
+      <a class="btn ghost" href="#lead">Выбрать тариф</a></div>
+    <div class="card tariff" style="border-color:var(--accent)"><span class="badge">Чаще всего берут</span><h3>Стандарт</h3><div class="price">от 35 000 ₽</div>
+      <ul><li>Дизайн под ваш стиль: цвета и оформление бренда</li><li>Полная структура, помощь с текстами</li><li>Три круга правок</li><li>Подключение Яндекс.Метрики</li></ul>
+      <p class="note">Выбирайте, если страница должна выделяться.</p>
+      <a class="btn" href="#lead">Выбрать тариф</a></div>
+    <div class="card tariff"><h3>Максимум</h3><div class="price">от 50 000 ₽</div>
+      <ul><li>Всё из «Стандарта»</li><li>Проработка текстов под воронку</li><li>Настройка форм и уведомлений</li><li>Интеграции (Telegram, таблицы)</li><li>Расширенная аналитика</li></ul>
+      <p class="note">Выбирайте, если страница — рабочий инструмент, а не буклет.</p>
+      <a class="btn ghost" href="#lead">Выбрать тариф</a></div>
+  </div>
+</section>
+
+<section id="faq">
+  <p class="kicker">FAQ</p>
+  <h2>Частые вопросы</h2>
+  <div style="margin-top:24px">
+    <details><summary>Сколько занимает работа?</summary><p>Семь дней с момента согласования прототипа: день на прототип, два-три на дизайн и вёрстку, остальное — правки и публикация.</p></details>
+    <details><summary>Что нужно от меня?</summary><p>Ответы на пять вопросов брифа, ваши материалы (фото, контакты, цены) и около часа времени на согласование прототипа.</p></details>
+    <details><summary>А если не понравится дизайн?</summary><p>Дизайн начинается только после согласования прототипа — вы видите структуру заранее. Плюс три круга правок включены.</p></details>
+    <details><summary>Можно ли потом редактировать самому?</summary><p>Да. Страница собрана кодом, без конструкторов: я передаю файлы и короткую инструкцию — и никакой абонентской платы конструктору.</p></details>
+    <details><summary>Как происходит оплата?</summary><p>Я самозанятый — вы получаете чек. Схема: половина до старта, половина после сдачи.</p></details>
+    <details><summary>Почему дешевле студий?</summary><p>Рутину на проекте выполняют AI-агенты, а вёрстка собирается кодом, без конструкторов и их лицензий. Экономия на этапе сборки достаётся вам.</p></details>
+  </div>
+</section>
+
+<section id="lead">
+  <p class="kicker">Заявка</p>
+  <h2>Обсудим проект?</h2>
+  <p class="sub">Оставьте заявку — я пришлю бесплатный разбор вашей задачи: что стоит на странице, какая структура подойдёт и сколько это будет стоить.</p>
+  <div class="card" style="margin-top:24px; max-width:640px">
+    <form id="leadform">
+      <input type="text" name="name" placeholder="Ваше имя" required>
+      <input type="text" name="contact" placeholder="Телефон или Telegram" required>
+      <select name="tariff">
+        <option>Старт — от 20 000 ₽</option>
+        <option>Стандарт — от 35 000 ₽</option>
+        <option>Максимум — от 50 000 ₽</option>
+        <option>Пока не выбрал(а) — нужен совет</option>
+      </select>
+      <textarea name="task" rows="3" placeholder="Коротко о задаче: что за бизнес, что нужно"></textarea>
+      <label class="note"><input type="checkbox" required style="width:auto; margin-right:8px"> Согласен на обработку персональных данных</label>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <div class="ok" id="okmsg">Готово! Заявка улетела — отвечу в течение рабочего дня. Если пришло письмо на почту — просто отправьте его, это резервная схема.</div>
+    </form>
+  </div>
+  <p class="note" style="margin-top:14px">Не любите формы? Напишите сразу в Telegram: @dmitriyruzanov</p>
+</section>
+
+<section id="policy">
+  <p class="kicker">Политика</p>
+  <h2>Обработка персональных данных</h2>
+  <p class="sub">Отправляя заявку на этой странице, вы соглашаетесь на обработку указанных данных (имя, контакт, описание задачи) их автором — Дмитрием Рузановым — исключительно для связи по вашей заявке и подготовки ответа.</p>
+  <div class="card" style="margin-top:20px"><h3>Что с данными происходит</h3><p>Данные не передаются третьим лицам, не используются для рассылок и хранятся только в переписке по вашему обращению. По вашему запросу вся информация удаляется.</p></div>
+  <div class="card" style="margin-top:14px"><h3>Как отказаться</h3><p>Напишите на ruzanovd434@gmail.com или в Telegram @dmitriyruzanov — удалю ваши данные по первому требованию.</p></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="mark">Дмитрий Рузанов. Пока вы отдыхаете — сайт работает</p>
+    <p>Лендинги · Вайбкодинг · Парсинг · Аналитика</p>
+    <p>Telegram: @dmitriyruzanov · +7 927 201 01 01 · MAX · ruzanovd434@gmail.com</p>
+    <p>© 2026</p>
+  </div>
+</footer>
+
+<script>
+  // ====== ТЕЛЕГРАМ-УВЕДОМЛЕНИЕ О ЗАЯВКЕ ======
+  // 1. Создайте бота у @BotFather — получите токен
+  // 2. Узнайте свой chat_id у @userinfobot
+  // 3. Впишите оба значения ниже. Пока пусто — работает резервная схема с почтой.
+  var TG_TOKEN = "";   // TODO: токен бота
+  var TG_CHAT  = "";   // TODO: ваш chat_id
+
+  // ====== ЧЕСТНЫЙ СЧЁТЧИК МЕСТ ======
+  var SPOTS_LEFT = 5;   // взяли клиента — уменьшите на 1
+  var SPOTS_TOTAL = 5;
+  var spotsEl = document.getElementById("spots");
+  spotsEl.textContent = SPOTS_LEFT > 0
+    ? "Свободно мест: " + SPOTS_LEFT + " из " + SPOTS_TOTAL
+    : "Все пять мест заняты";
+
+  // ====== ПЕРЕКЛЮЧАТЕЛЬ «КАК БЫЛО / КАК СТАЛО» ======
+  function showDemo(which){
+    document.getElementById("pane-bad").classList.toggle("active", which==="bad");
+    document.getElementById("pane-good").classList.toggle("active", which==="good");
+    document.getElementById("tab-bad").classList.toggle("active", which==="bad");
+    document.getElementById("tab-good").classList.toggle("active", which==="good");
+    if (YM_ID !== "00000000" && window.ym) ym(YM_ID, "reachGoal", which==="bad" ? "demo_before" : "demo_after");
+  }
+
+  // ====== ТЕМА ======
+  document.getElementById("theme").addEventListener("click", function(){
+    document.body.classList.toggle("dark");
+    this.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+  });
+
+  // ====== ОТПРАВКА ФОРМЫ ======
+  document.getElementById("leadform").addEventListener("submit", function(e){
+    e.preventDefault();
+    var data = new FormData(this);
+    var text = "Новая заявка с лендинга:\nИмя: " + data.get("name") +
+               "\nКонтакт: " + data.get("contact") +
+               "\nТариф: " + data.get("tariff") +
+               "\nЗадача: " + data.get("task");
+    if (TG_TOKEN && TG_CHAT) {
+      fetch("https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({chat_id: TG_CHAT, text: text})
+      }).catch(function(){});
+    } else {
+      // резервная схема: письмо на почту
+      window.location.href = "mailto:ruzanovd434@gmail.com?subject=Заявка с лендинга&body=" + encodeURIComponent(text);
+    }
+    if (YM_ID !== "00000000" && window.ym) ym(YM_ID, "reachGoal", "lead");
+    document.getElementById("okmsg").style.display = "block";
+    this.reset();
+  });
+</script>
+</body>
+</html>
